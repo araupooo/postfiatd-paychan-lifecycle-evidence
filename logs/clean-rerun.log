@@ -1,0 +1,47 @@
+PASS create_self_destination
+PASS create_zero_amount
+PASS create_destination_refuses
+PASS create_missing_destination
+PASS create_insufficient_reserve
+PASS create_expired_expiration
+PASS create_inverted_cancel_window
+PASS create_success
+PASS fund_non_owner
+PASS fund_missing_channel
+PASS fund_past_expiration
+PASS fund_insufficient
+PASS fund_success
+PASS claim_bad_signature
+PASS claim_third_party
+PASS claim_over_balance
+PASS claim_increment_only
+PASS claim_second_increment
+PASS claim_equal_cumulative_replay
+PASS claim_source_close_sets_expiration
+PASS claim_renew_clears_expiration
+PASS claim_destination_close_settles
+PASS claim_post_expiry_settles
+PASS close_refunds_remainder_and_reserve
+TOTAL 24 passed, 0 failed
+PASS C01 src/xrpld/app/tx/detail/PayChan.cpp:170-220 temDST_IS_SRC create_self_destination
+PASS C02 src/xrpld/app/tx/detail/PayChan.cpp:170-220 temBAD_AMOUNT create_zero_amount
+PASS C03 src/xrpld/app/tx/detail/PayChan.cpp:200-270 lsfDisallowIncomingPayChan create_destination_refuses
+PASS C04 src/xrpld/app/tx/detail/PayChan.cpp:200-270 tecINSUFFICIENT_RESERVE create_insufficient_reserve
+PASS C05 src/xrpld/app/tx/detail/PayChan.cpp:200-340 tecEXPIRED create_expired_expiration
+PASS C06 src/xrpld/app/tx/detail/PayChan.cpp:250-340 sfSettleDelay create_success
+PASS C07 src/xrpld/app/tx/detail/PayChan.cpp:330-420 tecNO_PERMISSION fund_non_owner
+PASS C08 src/xrpld/app/tx/detail/PayChan.cpp:330-420 temBAD_EXPIRATION fund_past_expiration
+PASS C09 src/xrpld/app/tx/detail/PayChan.cpp:330-420 tecUNFUNDED fund_insufficient
+PASS C10 src/xrpld/app/tx/detail/PayChan.cpp:350-420 sfAmount fund_success
+PASS C11 src/xrpld/app/tx/detail/PayChan.cpp:490-618 sfBalance claim_equal_cumulative_replay
+PASS C12 src/xrpld/app/tx/detail/PayChan.cpp:490-618 tecUNFUNDED_PAYMENT claim_over_balance
+PASS C13 src/xrpld/app/tx/detail/PayChan.cpp:420-500 serializePayChanAuthorization claim_bad_signature
+PASS C14 src/xrpld/app/tx/detail/PayChan.cpp:420-520 sfPublicKey claim_third_party
+PASS C15 src/xrpld/app/tx/detail/PayChan.cpp:490-618 sfBalance claim_increment_only
+PASS C16 src/xrpld/app/tx/detail/PayChan.cpp:490-618 tfRenew claim_renew_clears_expiration
+PASS C17 src/xrpld/app/tx/detail/PayChan.cpp:490-618 tfClose claim_destination_close_settles
+PASS C18 src/xrpld/app/tx/detail/PayChan.cpp:490-618 sfSettleDelay claim_source_close_sets_expiration
+PASS C19 src/xrpld/app/tx/detail/PayChan.cpp:490-618 sfExpiration claim_post_expiry_settles
+PASS C20 src/xrpld/app/tx/detail/PayChan.cpp:28-170 closeChannel close_refunds_remainder_and_reserve
+PIN 0085a1ff885d6a446369cf73a4430f75af22be55
+TOTAL 20 citations verified, 0 failed

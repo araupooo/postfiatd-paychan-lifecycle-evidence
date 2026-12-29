@@ -1,0 +1,25 @@
+PASS create_self_destination
+PASS create_zero_amount
+PASS create_destination_refuses
+PASS create_missing_destination
+PASS create_insufficient_reserve
+PASS create_expired_expiration
+PASS create_inverted_cancel_window
+PASS create_success
+PASS fund_non_owner
+PASS fund_missing_channel
+PASS fund_past_expiration
+PASS fund_insufficient
+PASS fund_success
+PASS claim_bad_signature
+PASS claim_third_party
+PASS claim_over_balance
+PASS claim_increment_only
+PASS claim_second_increment
+PASS claim_equal_cumulative_replay
+PASS claim_source_close_sets_expiration
+PASS claim_renew_clears_expiration
+PASS claim_destination_close_settles
+PASS claim_post_expiry_settles
+PASS close_refunds_remainder_and_reserve
+TOTAL 24 passed, 0 failed

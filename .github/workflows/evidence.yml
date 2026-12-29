@@ -1,0 +1,34 @@
+name: evidence
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  evidence:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run harness, verifier, clean-copy rerun, manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p logs
+          python3 harness.py | tee logs/harness.log
+          python3 verify_upstream.py | tee logs/verify.log
+          rm -rf /tmp/clean-copy && mkdir -p /tmp/clean-copy
+          cp REPORT.md INDEX.md harness.py verify_upstream.py /tmp/clean-copy/
+          (cd /tmp/clean-copy && python3 harness.py && python3 verify_upstream.py) | tee logs/clean-rerun.log
+          sha256sum README.md REPORT.md INDEX.md harness.py verify_upstream.py .github/workflows/evidence.yml logs/harness.log logs/verify.log logs/clean-rerun.log > MANIFEST.sha256
+          sha256sum -c MANIFEST.sha256
+          cat MANIFEST.sha256
+      - name: Commit logs and manifest
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add logs MANIFEST.sha256
+          git diff --cached --quiet || git commit -m 'Add evidence logs and manifest [skip ci]'
+          git push
